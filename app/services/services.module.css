@@ -330,7 +330,21 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+.panelOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.panelOverlayLight {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+}
+
 .visualPanelInner {
+  position: relative;
+  z-index: 1;
   padding: 2.5rem;
   height: 100%;
   min-height: 400px;

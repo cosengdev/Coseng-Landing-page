@@ -3,10 +3,14 @@ import Link from "next/link";
 import { useState } from "react";
 import Image from "next/image";
 import classes from "./Navbar.module.css";
+import { usePathname } from "next/navigation";
 
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (path) => pathname === path;
 
   return (
     <nav className={classes.navbar}>
@@ -25,21 +29,33 @@ export default function Navbar() {
 
       {/* Desktop links */}
       <ul className={classes.navLinks}>
-        <li><Link href="/">Home</Link></li>
-        <li><Link href="/reviews">Reviews</Link></li>
+        <li>
+          <Link href="/" className={isActive("/") ? classes.active : ""}>
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link href="/reviews" className={isActive("/reviews") ? classes.active : ""}>
+            Reviews
+          </Link>
+        </li>
         
-        <li className={classes.dropdown}>
-          <Link href="/services" className={classes.dropbtn}>Services</Link>
+        {/* <li className={classes.dropdown}>
+          <Link href="#services" className={classes.dropbtn}>Services</Link>
           <div className={classes.dropdownContent}>
             <Link href="/TechConsult">Tech Consulting</Link>
             <Link href="/engineering">Engineering</Link>
-            {/* <Link href="#property">Property Management</Link> */}
+            <Link href="#property">Property Management</Link>
             <Link href="/photography">Photography</Link>
           </div>
         </li>
         {/* <li><Link href="#cta">Contact</Link></li> */}
         {/* <li><Link href="/contact">Contact</Link></li> */}
-        <li><Link href="/about">About Us</Link></li>
+        <li>
+          <Link href="/about" className={isActive("/about") ? classes.active : ""}>
+            About Us
+          </Link>
+        </li>
       </ul>
 
       {/* CTA Button */}
@@ -84,16 +100,16 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <ul className={classes.mobileMenu}>
-          <li><Link href="/" onClick={() => setMenuOpen(false)}>Home</Link></li>
-          <li><Link href="/reviews" onClick={() => setMenuOpen(false)}>Reviews</Link></li>
-          <li><Link href="#about" onClick={() => setMenuOpen(false)}>About</Link></li>
+          <li><Link href="/" className={isActive("/") ? classes.active : ""} onClick={() => setMenuOpen(false)}>Home</Link></li>
+          <li><Link href="/reviews" className={isActive("/reviews") ? classes.active : ""} onClick={() => setMenuOpen(false)}>Reviews</Link></li>
+          <li><Link href="/about" className={isActive("/about") ? classes.active : ""} onClick={() => setMenuOpen(false)}>About</Link></li>
           <li className={classes.mobileDropdown}>
             <span className={classes.mobileDropbtn}>Services</span>
             <ul className={classes.mobileDropdownContent}>
-              <li><Link href="/TechConsult" onClick={() => setMenuOpen(false)}>Tech Consulting</Link></li>
-              <li><Link href="/engineering" onClick={() => setMenuOpen(false)}>Engineering</Link></li>
+              <li><Link href="/TechConsult" className={isActive("/TechConsult") ? classes.active : ""} onClick={() => setMenuOpen(false)}>Tech Consulting</Link></li>
+              <li><Link href="/engineering" className={isActive("/engineering") ? classes.active : ""} onClick={() => setMenuOpen(false)}>Engineering</Link></li>
               {/* <li><Link href="/property" onClick={() => setMenuOpen(false)}>Property Management</Link></li> */}
-              <li><Link href="/photography" onClick={() => setMenuOpen(false)}>Photography</Link></li>
+              <li><Link href="/photography" className={isActive("/photography") ? classes.active : ""} onClick={() => setMenuOpen(false)}>Photography</Link></li>
             </ul>
           </li>
           <li><Link href="#cta" onClick={() => setMenuOpen(false)}>Contact</Link></li>

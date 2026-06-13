@@ -81,7 +81,11 @@ export default async function ServicesPage() {
               </Link>
             </div>
             
-            <div className={`${classes.visualPanel} ${classes.visualPanelDark}`}>
+            <div 
+              className={`${classes.visualPanel} ${classes.visualPanelDark}`}
+              style={{ backgroundImage: 'url("/images/homepage/data.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            >
+              <div className={classes.panelOverlay}></div>
               <div className={classes.visualPanelInner}>
                 <div className={classes.visualBigIcon}>📊</div>
                 <div className={classes.miniCards}>
@@ -136,7 +140,11 @@ export default async function ServicesPage() {
               </Link>
             </div>
 
-            <div className={`${classes.visualPanel} ${classes.visualPanelLight}`}>
+            <div 
+              className={`${classes.visualPanel} ${classes.visualPanelLight}`}
+              style={{ backgroundImage: 'url("/images/homepage/biogas.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            >
+              <div className={classes.panelOverlayLight}></div>
               <div className={classes.visualPanelInner}>
                 <div className={classes.visualBigIcon}>⚡</div>
                 <div className={classes.miniCards}>
@@ -191,7 +199,11 @@ export default async function ServicesPage() {
               </Link>
             </div>
 
-            <div className={`${classes.visualPanel} ${classes.visualPanelDark}`}>
+            <div 
+              className={`${classes.visualPanel} ${classes.visualPanelDark}`}
+              style={{ backgroundImage: 'url("/images/homepage/project.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            >
+              <div className={classes.panelOverlay}></div>
               <div className={classes.visualPanelInner}>
                 <div className={classes.visualBigIcon}>🏗️</div>
                 <div className={classes.miniCards}>
@@ -246,7 +258,11 @@ export default async function ServicesPage() {
               </Link>
             </div>
 
-            <div className={`${classes.visualPanel} ${classes.visualPanelLight}`}>
+            <div 
+              className={`${classes.visualPanel} ${classes.visualPanelLight}`}
+              style={{ backgroundImage: 'url("/images/homepage/photography.jpg")', backgroundSize: 'cover', backgroundPosition: 'center' }}
+            >
+              <div className={classes.panelOverlayLight}></div>
               <div className={classes.visualPanelInner}>
                 <div className={classes.visualBigIcon}>🎥</div>
                 <div className={classes.miniCards}>

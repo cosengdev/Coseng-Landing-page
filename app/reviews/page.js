@@ -1,6 +1,5 @@
 import { DM_Sans } from "next/font/google";
 import classes from "./reviews.module.css";
-
 import { getFromDatabase } from "@/lib/getFromDatabase";
 import FeedbackSection from "@/components/homepage/homePageIntro/FeedbackSection";
 import StatsStrip from "./StatsStrip";
