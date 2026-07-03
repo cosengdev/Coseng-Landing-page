@@ -134,7 +134,7 @@
   font-size: 0.8rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: rgba(245, 243, 238, 0.5);
+  color: rgba(235, 238, 241, 0.5);
 }
 
 .input,
@@ -144,7 +144,7 @@
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(201, 168, 76, 0.15);
   border-radius: 4px;
-  color: #fbfaf8;
+  color: #1158f2;
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.3s;
@@ -159,6 +159,11 @@
 .input::placeholder,
 .textarea::placeholder {
   color: rgba(245, 243, 238, 0.3);
+}
+
+.input option {
+  background-color: #1a2a4a;
+  color: #f5f3ee;
 }
 
 .textarea {
